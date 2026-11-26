@@ -77,6 +77,7 @@
     zsh
     # zsh-autosuggestions
     # zsh-syntax-highlighting
+    # zsh-fzf-tab
     nixfmt
     restic
     nufmt

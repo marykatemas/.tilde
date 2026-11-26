@@ -12,10 +12,6 @@ if [[ "$(uname -s)" == Darwin ]]; then
 	if ! command -v brew; then
 		sudo -v
 		/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-		for rc in ~/.zshrc ~/.bashrc; do
-			grep -q 'brew shellenv' "$rc" 2>/dev/null ||
-				echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >>"$rc"
-		done
 		eval "$(/opt/homebrew/bin/brew shellenv)"
 	fi
 	brew analytics off

@@ -27,9 +27,8 @@ if $nu.os-info.name != "windows" {
     $env.XDG_CACHE_HOME = ($env.HOME | path join ".cache")
     $env.XDG_CONFIG_DIRS = "/etc/xdg"
     $env.XDG_DATA_DIRS = "/usr/local/share:/usr/share"
+    # $env.XDG_RUNTIME_DIR = $"/run/user/(id -u)"
 }
-
-# $env.XDG_RUNTIME_DIR = $"/run/user/(id -u)"
 
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"

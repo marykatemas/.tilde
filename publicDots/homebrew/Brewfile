@@ -57,6 +57,8 @@ cask "keycastr"
 cask "kindavim"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
+# GameStream client
+cask "moonlight"
 # Keyboard configurator for NuPhy devices
 cask "nuphyio"
 # Open-source software for live streaming and screen recording
