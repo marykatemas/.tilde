@@ -21,17 +21,27 @@ if ! command -v nix; then
 	. "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
 fi
 
-if [[ -e ~/.tilde ]]; then
-	mv ~/.tilde ~/.tilde.bak."$(date +%Y%m%d-%H%M%S)"
-fi
-
 nix shell nixpkgs#git nixpkgs#git-crypt --command bash -c '
-cd ~/. &&
-git clone https://github.com/marykatemas/.tilde.git ~/.tilde &&
-cd ~/.tilde/. &&
+if [[ -e "$HOME/.tilde" ]]; then
+  mv "$HOME/.tilde" "$HOME/.tilde.bak.$(date +%Y%m%d-%H%M%S)"
+fi &&
+git clone https://github.com/marykatemas/.tilde.git "$HOME/.tilde" &&
+cd "$HOME/.tilde" &&
 read -r -p "Enter absolute path to git-crypt key: " KEY < /dev/tty &&
 git-crypt unlock "$KEY" &&
 git submodule update --init --recursive
+'
+
+nix shell nixpkgs#git --command bash -c '
+ZSH="$HOME/.oh-my-zsh"
+if [[ ! -d "$ZSH" ]]; then
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+fi
+for p in zsh-users/zsh-autosuggestions Aloxaf/fzf-tab zdharma-continuum/fast-syntax-highlighting zsh-users/zsh-completions; do
+	if [[ ! -d "$ZSH/custom/plugins/${p##*/}" ]]; then
+		git clone --depth=1 "https://github.com/$p.git" "$ZSH/custom/plugins/${p##*/}"
+	fi
+done
 '
 
 mkdir -p "$HOME/MARYKATEMAS"
@@ -42,7 +52,7 @@ bash ~/.tilde/scripts/symlinks.sh
 
 if [[ "$(uname -s)" == Darwin ]]; then
 	sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/.tilde/nix#Larptop
-	# brew bundle install --file ~/.tilde/publicDots/homebrew/Brewfile
+	# brew bundle install --file ~/.tilde/dotfiles/.homebrew/Brewfile
 else
 	nix run home-manager/master -- switch --flake ~/.tilde/nix#Omahost
 fi
@@ -57,7 +67,7 @@ if [[ "$(uname -s)" == Darwin ]]; then
 		skhd --start-service
 	fi
 
-	if command -v sketchybar; then
+	if command -v sketchybar && command -v brew; then
 		brew services start sketchybar
 	fi
 
@@ -87,5 +97,5 @@ if command -v hunk && command -v npx; then
 fi
 
 if command -v pwsh; then
-	pwsh -NoProfile -Command 'if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) { Install-Module PSScriptAnalyzer -Scope CurrentUser -Force }'
+	pwsh -NoLogo -NoProfile -NonInteractive -Command 'if (-not (Get-Module -ListAvailable -Name PSScriptAnalyzer)) { Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force }'
 fi

@@ -1,2 +1,2 @@
-/privateDots/** filter=git-crypt diff=git-crypt
-/otherConfigs/** filter=git-crypt diff=git-crypt
+/dotfiles/.ssh/** filter=git-crypt diff=git-crypt
+/misc/** filter=git-crypt diff=git-crypt

@@ -12,7 +12,7 @@
     bash
     bat
     btop
-    carapace
+    # carapace
     coreutils
     curl
     direnv
@@ -50,7 +50,7 @@
     mise
     mtr
     neovim
-    nushell
+    # nushell
     ollama
     ripgrep
     pnpm
@@ -67,6 +67,7 @@
     television
     tlrc
     tmux
+    fpp
     uv
     vim
     watch
@@ -75,8 +76,10 @@
     yazi
     zoxide
     zsh
+    # zsh-completions
     # zsh-autosuggestions
     # zsh-syntax-highlighting
+    # zsh-fast-syntax-highlighting
     # zsh-fzf-tab
     nixfmt
     restic
@@ -87,7 +90,7 @@
     clock-rs
     # opencode
     ghgrab
-    herdr
+    # herdr
     # yt-dlp
     direnv
     rip2

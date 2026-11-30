@@ -1,6 +1,6 @@
-[submodule "publicDots/tmux/oh-my-tmux"]
-	path = publicDots/tmux/oh-my-tmux
-	url = https://github.com/marykatemas/.tmux.git
 [submodule "Wallpapers"]
 	path = Wallpapers
 	url = https://github.com/marykatemas/Wallpapers.git
+[submodule "dotfiles/tmux/oh-my-tmux"]
+	path = dotfiles/tmux/oh-my-tmux
+	url = https://github.com/marykatemas/.tmux.git
