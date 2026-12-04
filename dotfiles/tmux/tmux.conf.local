@@ -434,6 +434,9 @@ set -g detach-on-destroy off
 
 bind -n C-Enter new-window -c '#{pane_current_path}'
 
+bind v split-window -h -c '#{pane_current_path}'
+bind h split-window -v -c '#{pane_current_path}'
+
 bind -n C-p previous-window
 bind -n C-n next-window
 
